@@ -1,0 +1,105 @@
+/* The frame around every screen: the brand row on the night sky, and the
+   scrolling view. The tabs are in tabbar.css: a floating bar on a phone, a
+   rail on a wide screen. */
+#app { height: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; }
+
+#topbar {
+  position: relative; z-index: 3; display: flex; align-items: center; gap: var(--s2);
+  padding: calc(var(--s4) + env(safe-area-inset-top, 0px)) var(--gutter) var(--s3);
+  background: var(--night); color: var(--on-night);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.36em;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1; letter-spacing: 0.015em; text-transform: uppercase;
+}
+/* The logo: the letter takes the colour of the name, the thread keeps its two dyes. */
+.logo { flex: none; height: 1.4em; width: auto; }
+.logo .letter { fill: currentColor; fill-rule: evenodd; }
+.logo .thread { fill: none; }
+.logo .ruby { stroke: #ff4326; }
+.logo .saffron { stroke: #ffc62e; }
+.brand.big { font-size: 2.875rem; gap: 0.36em; }
+/* On opening the app the thread runs once through its loop, one dye after the other. */
+.brand.fresh .thread { animation: run-in 420ms cubic-bezier(0.5, 0, 0.85, 0.6) 120ms backwards; }
+.brand.fresh .thread.ruby { animation: run-in 620ms var(--ease) 540ms backwards; }
+@keyframes run-in { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+#topbar .spacer { flex: 1; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px;
+  border-radius: 16px; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px var(--night-edge); color: var(--on-night);
+  font-weight: 700; font-size: var(--t-sm); white-space: nowrap; min-width: 0;
+}
+.chip svg.ico { width: 16px; height: 16px; stroke-width: 2; }
+.chip .chip-text { overflow: hidden; text-overflow: ellipsis; }
+
+/* The days in a row. On the home page it burns; on the others it is a quiet pill. */
+.flame-badge { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 12px 0 8px; border-radius: 16px; background: rgb(255 255 255 / 0.07); box-shadow: inset 0 0 0 1px var(--night-edge); font-weight: 700; font-size: var(--t-sm); white-space: nowrap; }
+.flame-badge .pic { height: 20px; }
+.flame-badge.hot {
+  position: relative; min-height: 34px; padding: 0 13px 0 32px; color: #3a1400;
+  background: linear-gradient(180deg, #ffc53a, #ff8a14); box-shadow: 0 0 0 1px #ffd873, 0 0 18px 3px rgb(255 122 10 / 0.6), inset 0 -2px 6px rgb(255 60 0 / 0.45);
+}
+.flame-badge.hot .pic { position: absolute; left: -5px; bottom: 1px; height: 41px; filter: drop-shadow(0 0 5px rgb(255 120 0 / 0.8)); transform-origin: 50% 100%; animation: flicker 1.7s ease-in-out infinite alternate; }
+@keyframes flicker { 0% { transform: none; } 40% { transform: scale(0.96, 1.05) skewX(1.5deg); } 70% { transform: scale(1.03, 0.98) skewX(-1.5deg); } 100% { transform: scale(0.99, 1.04); } }
+.flame-dot { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffb52e; box-shadow: 0 0 5px 1px #ff8a14; animation: dot-up 2.1s ease-out infinite; }
+.flame-dot:nth-of-type(1) { left: 14%; top: -4px; }
+.flame-dot:nth-of-type(2) { left: 52%; top: -2px; animation-delay: 0.7s; animation-duration: 1.7s; }
+.flame-dot:nth-of-type(3) { left: 82%; top: 0; animation-delay: 1.2s; }
+@keyframes dot-up { 0% { transform: none; opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(5px, -17px) scale(0.4); opacity: 0; } }
+
+/* On the talk page the minutes stand in its place. */
+.minutes-badge { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 9px; padding: 5px 17px 6px 10px; border-radius: 17px; background: rgb(60 50 170 / 0.38); box-shadow: inset 0 0 0 1.2px var(--night-edge), 0 0 16px rgb(110 90 255 / 0.35); line-height: 1; }
+.minutes-badge .pic { grid-row: 1 / 3; width: 33px; filter: drop-shadow(0 0 6px rgb(190 200 255 / 0.75)); }
+.minutes-badge .num { font-size: 1.5rem; }
+.minutes-badge span { font-size: 0.75rem; font-weight: 600; color: var(--on-night-2); }
+
+/* Whether answers reach the account: a filled dot when saved, an open one when not. */
+.sync { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--on-night-2); flex: none; }
+.sync.synced { background: #17c46b; border-color: #17c46b; box-shadow: 0 0 8px rgb(23 196 107 / 0.7); }
+.sync.local { background: var(--saffron); border-color: var(--saffron); }
+
+#view {
+  flex: 1; overflow-y: auto; padding: var(--s1) var(--gutter) var(--s8);
+  display: flex; flex-direction: column; gap: var(--s4); isolation: isolate;
+}
+#view > * { flex-shrink: 0; }
+
+#toast {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 40;
+  max-width: min(88vw, 420px); padding: 12px 18px; border-radius: var(--r-md);
+  background: var(--night); color: var(--on-night); font-weight: 600; font-size: var(--t-sm); text-align: center;
+  box-shadow: inset 0 0 0 1px var(--night-edge), var(--lift); animation: settle var(--calm) var(--ease);
+}
+
+@media (min-width: 900px) {
+  body[data-gate="learner"] #app, body[data-gate="staff"] #app {
+    max-width: none; display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  }
+  #topbar { grid-column: 2; padding-inline: var(--s8); justify-content: flex-end; }
+  #topbar > .brand, #topbar .spacer { display: none; }
+  body:is([data-gate="learner"], [data-gate="staff"]) #view { --gutter: max(var(--s8), calc((100vw - 912px) / 2)); grid-column: 2; padding-bottom: var(--s10); }
+  body[data-gate="staff"] #view { --gutter: var(--s8); }
+  body[data-gate="staff"] #view > :not(.sky) { width: 100%; max-width: 1120px; }
+  /* The wave is higher at the sides here: a longer shade would run out over the pale page. */
+  .sky { --dusk: 64px; }
+  /* The panel's titles stand at the far left, where the picture's wave is highest: its night ends in a flat curve instead. */
+  body[data-gate="staff"] .page-sky::before {
+    height: min(var(--night-height) + 24px, 100% - 14px); border-radius: 0 0 50% 50% / 0 0 36px 36px;
+    background: linear-gradient(var(--night), #110d70 72px); box-shadow: 0 9px 0 #d8caf8;
+  }
+  #toast { bottom: var(--s8); }
+}
+
+/* While results are on their way: the home screen's shape in quiet blocks. */
+.skeleton { display: flex; flex-direction: column; gap: var(--s4); }
+.sk { display: block; background: var(--undyed); border-radius: var(--r-md); animation: breathe 1.4s ease-in-out infinite alternate; }
+.sky .sk { background: rgb(150 140 255 / 0.2); }
+.sk.path { height: 46px; }
+.sk.line { height: 40px; width: 62%; }
+.sk.line.wide { width: 88%; }
+.sk.ground { height: 104px; border-radius: var(--r-lg); }
+.sk.row { height: 46px; }
+.sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.sk-grid .sk { aspect-ratio: 1; border-radius: var(--r-lg); }
+@keyframes breathe { from { opacity: 1; } to { opacity: 0.5; } }

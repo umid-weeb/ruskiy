@@ -1,0 +1,139 @@
+/* Night above, daylight below: every page opens under a deep navy sky and goes
+   on over lavender paper with soft white cards. Red running into orange is kept
+   for the talk button and for what is to be pressed next; blue-violet carries
+   everything else that is chosen or switched. One look, whatever the phone's theme. */
+:root {
+  /* The sky, and the bar that floats over the foot of the page. */
+  --night: #02044b;
+  --on-night: #ffffff;
+  --on-night-2: #b9b5ea;
+  /* The lit edge of glass at night. */
+  --night-edge: rgb(150 130 255 / 0.55);
+
+  /* Fills. Text on them uses the matching --on-* colour. */
+  --ruby: #d92a2c;
+  --ruby-press: #b81f27;
+  --saffron: #ffb524;
+  --emerald: #0b7d50;
+  --indigo: #3d34c4;
+  --on-ruby: #ffffff;
+  --on-saffron: #2b1500;
+  --on-emerald: #ffffff;
+  --on-indigo: #ffffff;
+  /* What is pressed next, and what is pressed otherwise. */
+  --act: linear-gradient(98deg, #e02446, #d8331a);
+  --act-glow: 0 10px 24px -10px rgb(224 40 40 / 0.6);
+  --deep: linear-gradient(98deg, #2a2590, #4a3fc4);
+  --deep-glow: 0 10px 22px -12px rgb(48 38 160 / 0.65);
+
+  /* Paper and ink. */
+  --ground: #f0ecfc;
+  --paper: #ffffff;
+  --panel: #ffffff;
+  --undyed: #e9e5fa;
+  /* A day without practice: quiet, still countable. */
+  --line: #e2dcf6;
+  --line-strong: #8f88bb;
+  /* The edge of something to press that is lifted by its shadow as well. */
+  --line-2: #cfc6f0;
+  --ink: #14104e;
+  --ink-2: #5a5486;
+  /* English in a line of Uzbek. */
+  --foreign: #3d34c4;
+
+  /* A dye used as text, and as a wash behind text. Saffron is never text in its fill colour. */
+  --ruby-text: #c01a2c;
+  --ruby-display: #e0332a;
+  --ruby-wash: #fdeaec;
+  --saffron-text: #8a4b00;
+  --saffron-wash: #fff3d8;
+  --emerald-text: #0a6b45;
+  --emerald-wash: #e0f6ea;
+
+  --bar: #0b0c5c;
+  --bar-edge: rgb(150 120 255 / 0.4);
+  --bar-edge-lit: rgb(120 170 255 / 0.75);
+  --bar-ink: #c3aef5;
+  --bar-mark: #ffe22e;
+  /* The raised talk button, the one place where two colours run into each other. */
+  --talk-from: #ff3a2a;
+  --talk-to: #ffa012;
+  --talk-glow: rgb(255 110 20 / 0.55);
+
+  --focus: #4a3ff0;
+  /* A card lies softly on the paper: a shadow below, light on its upper edge. */
+  --soft: 0 14px 30px -18px rgb(62 44 150 / 0.45), 0 2px 8px -2px rgb(62 44 150 / 0.1), inset 0 1px 0 #ffffff;
+  --sunk: inset 0 2px 5px rgb(62 44 150 / 0.14), inset 0 -1px 0 rgb(255 255 255 / 0.9);
+  --lift: 0 18px 40px -16px rgb(24 14 100 / 0.5), 0 2px 8px -2px rgb(24 14 100 / 0.2);
+
+  /* Type. The condensed face sets app-written headlines and figures in capitals only;
+     everything that is read, and every Russian word, is in the text face. */
+  --font-display: "Sofia Sans Extra Condensed", "Commissioner", system-ui, sans-serif;
+  /* Two titles only, "Kim bilan gaplashasan?" and "Sozlama": the letters are loaded for those words alone. */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Only for a username, password or address that is copied letter by letter: the device's own fixed-width face, nothing to download. */
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-text: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-xs: 0.8125rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.125rem;
+  --t-xl: 1.375rem;
+  --d-sm: 1.5rem;
+  --d-md: 1.75rem;
+  --d-lg: 2.5rem;
+
+  /* Space, on a 4px thread. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --gutter: 20px;
+
+  --r-sm: 9px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-bubble: 18px;
+
+  --quick: 140ms;
+  --calm: 220ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* For what answers a finger and for panels that open. */
+  --swift: cubic-bezier(0.32, 0.72, 0, 1);
+  --pressed: scale(0.96);
+
+  color-scheme: light;
+}
+
+/* On the night sky of a stage. The replay before sleep is in the dark altogether, so as not to wake anybody up. */
+#overlay.night, #overlay :is(.stage-top, .prompt, .stage-head, .summary) {
+  --ruby: #d93a45;
+  --ruby-press: #b92d3a;
+  --indigo: #5d55dc;
+  --ground: #04043a;
+  --paper: #12115a;
+  --panel: #12115a;
+  --undyed: #211f74;
+  --line: #2a2780;
+  --line-strong: #746dc4;
+  --line-2: #4a45a4;
+  --ink: #f4f1ff;
+  --ink-2: #c9c5f3;
+  --foreign: #b9b2ff;
+  --ruby-text: #ff8c92;
+  --ruby-display: #ff6b5e;
+  --ruby-wash: #3d1440;
+  --saffron-text: #ffcb5e;
+  --saffron-wash: #3a2a30;
+  --emerald-text: #6fe0b0;
+  --emerald-wash: #0f3c50;
+  --focus: #ffe22e;
+  --soft: 0 14px 30px -18px rgb(0 0 0 / 0.7);
+  --sunk: inset 0 2px 5px rgb(0 0 0 / 0.35);
+  --lift: 0 14px 30px -14px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}

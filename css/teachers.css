@@ -1,0 +1,55 @@
+/* The teachers: how the parts of the drawn one are dyed, and what holds him at
+   rest. His faces are in teachers-faces.css, his states (listening, thinking,
+   reacting, speaking) in teachers-states.css. The two who are made of pictures
+   are in teachers-yovuz.css and teachers-mehribon.css. */
+.teacher {
+  position: relative; display: block; width: 100%; height: 100%;
+  --say: 0; /* how loud the teacher is now, 0 to 1; set on the mouth itself (js/views/voicemotion.js) */
+  --gape: 0; /* how far the mouth stands open by itself */
+  --smile: 0.62; /* how deep the laughing mouth is */
+  --wide: 1; /* the size of the eyes */
+  --gaze-x: 0px; --gaze-y: 0px;
+  --brow: 0deg; --raise: 0px; /* the brows: their slant towards the nose, their height */
+}
+.teacher svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* The pose is moved as a finished picture: it stands on the shadow, so it turns and grows from there. */
+.teacher .pose { position: absolute; inset: 0; display: block; transform-origin: 50% 92%; }
+.teacher g, .teacher path, .teacher ellipse, .teacher circle { transform-box: fill-box; transform-origin: 50% 100%; }
+.teacher .ground-shadow { fill: var(--ink); opacity: 0.12; }
+.teacher .white, .teacher .medallion, .teacher .cotton { fill: #ffffff; }
+.teacher .pose, .teacher .figure { transition: transform var(--calm) var(--swift); }
+
+.teacher .mouth .open, .teacher .mouth .inside { fill: #14163a; }
+.teacher .mouth .teeth { fill: #ffffff; }
+.teacher .mouth .open { opacity: 0; transform-origin: 50% 50%; transform: scaleY(calc(0.12 + max(var(--gape), var(--say)) * 0.88)); }
+.teacher .mouth .laugh { opacity: 0; transform-origin: 50% 0; transform: scaleY(calc(var(--smile) + var(--say) * 0.5)); }
+.teacher .mouth :is(.rest, .flat) { fill: none; stroke: #14163a; stroke-width: 6; stroke-linecap: round; transform-origin: 50% 50%; }
+.teacher .mouth .flat { opacity: 0; }
+
+.teacher .pupil { fill: #14163a; transform: translate(var(--gaze-x), var(--gaze-y)); transition: transform var(--calm) var(--ease); }
+.teacher .eye { transform-origin: 50% 50%; transform: scale(var(--wide)); transition: transform var(--calm) var(--ease); }
+.teacher.blinks .eye { transform: scale(var(--wide), 0.08); transition-duration: 60ms; }
+.teacher .glad { fill: none; stroke: #14163a; stroke-width: 5; stroke-linecap: round; opacity: 0; }
+/* Asleep: the arcs of joy turned over. */
+.teacher.asleep .eye { opacity: 0; }
+.teacher.asleep .glad { opacity: 1; transform-box: fill-box; transform-origin: 50% 50%; transform: scaleY(-1); }
+.teacher .cheek { fill: var(--ruby); opacity: 0.28; transition: opacity var(--calm); }
+.teacher .brow { transform-origin: 50% 50%; transition: transform var(--calm) var(--ease); }
+.teacher .brow path { fill: none; stroke: #14163a; stroke-linecap: round; }
+.teacher .brow.left { transform: translateY(var(--raise)) rotate(var(--brow)); }
+.teacher .brow.right { transform: translateY(var(--raise)) rotate(calc(var(--brow) * -1)); }
+
+/* ---- Hazilkash, the doira ---- */
+.joker { --brow: -6deg; --smile: 0.5; --tilt: -9deg; --cap-y: 0px; }
+.joker .frame { fill: var(--saffron); }
+.joker .ring .metal { fill: none; stroke: var(--saffron-text); stroke-width: 4; }
+.joker .ring { transform-origin: 50% 50%; }
+.joker .ruby { fill: var(--ruby); }
+.joker .indigo { fill: var(--indigo); }
+.joker .hem { fill: color-mix(in srgb, var(--indigo) 40%, #14163a); }
+.joker .moustache path { fill: #14163a; }
+.joker .moustache { transform-origin: 50% 40%; transition: transform var(--calm) var(--ease); }
+.joker .brow path { stroke-width: 7; }
+.joker .mouth :is(.rest, .flat) { stroke-width: 5; }
+.joker .cap { transform: translateY(var(--cap-y)) rotate(var(--tilt)); transition: transform 300ms var(--ease); }
+.joker .spark { opacity: 0; transform-origin: 50% 50%; }

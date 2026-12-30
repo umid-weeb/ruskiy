@@ -1,0 +1,108 @@
+/* "Sozlama" and "Akkaunt": a small profile, then low rows on white sheets. */
+#view:is([data-route="sozlama"], [data-route="akkaunt"]) { gap: var(--s5); }
+/* The profile is low: the night goes down almost to its foot. */
+#view[data-route="sozlama"] .page-sky::before { height: min(var(--night-height), 100% - 4px); }
+
+/* Who is signed in, and how far they have come. */
+.card.profile { display: grid; gap: var(--s3); padding: 14px; }
+.profile-who { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.profile .avatar { width: 46px; height: 46px; font-size: 1.1875rem; }
+/* A long name takes two lines; the whole of it is read out. */
+.profile-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; text-wrap: wrap; }
+.profile-sub { color: var(--ink-2); font-size: var(--t-xs); line-height: 1.4; overflow-wrap: anywhere; }
+.profile-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: var(--s3) 0 0; border-top: 1px solid var(--line); list-style: none; }
+.profile-figures li { display: grid; align-content: start; gap: 2px; padding-inline: 10px; }
+.profile-figures li:first-child { padding-left: 0; }
+.profile-figures li + li { border-left: 1px solid var(--line); }
+.profile-figures .num { color: var(--indigo); font-size: 1.375rem; }
+.profile-figures span { color: var(--ink-2); font-size: 0.75rem; font-weight: 500; line-height: 1.25; }
+.profile-note { color: var(--ink-2); font-size: var(--t-xs); }
+.save-state { min-height: 24px; padding-inline: 8px 9px; align-self: flex-start; font-size: 0.75rem; }
+.save-state svg.ico { width: 13px; height: 13px; }
+.save-state.warn { background: var(--saffron-wash); color: var(--saffron-text); }
+
+/* A group: its name, a sheet of rows, and a quiet line under it. */
+.set-group { display: grid; gap: 6px; }
+.set-title { padding-left: 14px; color: var(--ink-2); font-size: var(--t-xs); font-weight: 700; line-height: 1.4; }
+.set-rows.violet { --dye-from: #a77bff; --dye-to: #6a37e6; }
+.set-rows.orange { --dye-from: #ff9a3c; --dye-to: #ea4d10; }
+.set-rows.blue { --dye-from: #4aa0ff; --dye-to: #2f4de8; }
+.set-rows.red { --dye-from: #ff7a6a; --dye-to: #dc2430; }
+.set-rows { border-radius: 16px; background: var(--paper); box-shadow: var(--soft); }
+.set-note { padding-inline: 14px; color: var(--ink-2); font-size: 0.75rem; line-height: 1.45; }
+
+/* A row. One that opens is a <details>, also when another page draws it as a card. */
+.set-rows > * { position: relative; }
+.set-rows > details { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.set-rows > :is(.set-line, .toggle), .set-rows > details > summary {
+  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 48px; margin: 0; padding: 7px 14px; border-radius: 16px;
+  font-size: 0.9375rem; font-weight: 600; line-height: 1.3; text-align: left;
+}
+/* The line between two rows begins where the words begin. */
+.set-rows > * + *::before { content: ""; position: absolute; left: 54px; right: 0; top: 0; height: 1px; background: var(--line); }
+.set-rows > label.toggle + label.toggle { border-top: 0; }
+.set-rows > * > .badge-ico, .set-rows > details > summary > .badge-ico { --from: var(--dye-from); --to: var(--dye-to); width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); }
+.set-rows > * > .badge-ico svg.ico, .set-rows > details > summary > .badge-ico svg.ico { width: 17px; height: 17px; color: #fff; stroke-width: 2; }
+.set-row > svg.ico { color: var(--ink-2); }
+.set-sub { display: block; color: var(--ink-2); font-size: var(--t-xs); font-weight: 500; }
+.set-value { display: inline-flex; justify-content: flex-end; min-width: 0; max-width: 46%; color: var(--ink-2); font-size: var(--t-sm); font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+.set-value .pill { min-height: 24px; padding-inline: 9px; font-size: 0.75rem; }
+.set-rows > details > summary::after { width: 7px; height: 7px; margin-inline: 2px 3px; color: var(--ink-2); }
+.set-line:active, .set-rows > details > summary:active { background: #f5f2fe; }
+.set-line:disabled { opacity: 0.55; }
+@media (hover: hover) { .set-line:hover:not(:disabled), .set-rows > details > summary:hover { background: #f8f6ff; } }
+
+/* What a row opens: the same small measure, under the words of the row. */
+.set-rows > details[class] > :not(summary) { margin: 0; padding: 2px 14px 14px; font-size: var(--t-sm); }
+.set-rows .btn { min-height: 44px; font-size: 0.9375rem; }
+.set-rows .btn.sm { min-height: 40px; font-size: var(--t-sm); }
+.set-rows .btn.peek { min-height: 46px; }
+/* The whole of a block inside a row can be pressed, not its words alone. */
+.set-rows details.inset { padding-block: 0; }
+.set-rows details.inset > summary { padding-block: 16px; }
+.set-rows details.inset[open] { padding-bottom: 16px; }
+/* Not smaller than this: Safari on a phone zooms into a field with smaller letters. */
+.set-rows .input { font-size: var(--t-md); }
+.set-rows .input:not(textarea) { min-height: 46px; }
+.set-rows .segments { padding: 3px; }
+.set-rows .segments button { min-height: 38px; }
+.set-rows .steps { gap: 10px; }
+.set-rows .steps li { min-height: 24px; padding-left: 34px; }
+.set-rows .steps li::before { width: 24px; height: 24px; font-size: 0.75rem; }
+.set-rows .steps li a { font-weight: 700; overflow-wrap: anywhere; }
+.set-rows .remembered { display: grid; gap: var(--s1); margin: 0; padding-left: 1.1em; font-size: var(--t-sm); }
+
+/* A row that leads somewhere, or is chosen. */
+.row-button {
+  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 56px; padding: 6px var(--s4); border-radius: var(--r-md); background: #fff; box-shadow: var(--soft), inset 0 0 0 1px #ece7fb;
+  font-weight: 700; text-align: left; transition: transform var(--quick) var(--swift);
+}
+.row-button .grow .small { display: block; font-weight: 500; }
+.row-button:active { transform: var(--pressed); }
+.row-button > svg.ico { color: #2f4de8; }
+.row-button > svg.ico.sm { color: var(--ink-2); }
+@media (hover: hover) { .row-button:hover { box-shadow: var(--soft), inset 0 0 0 1.5px #b9b0f2; } }
+.deck-rows { display: grid; gap: var(--s2); }
+.deck-row { min-height: 46px; padding-inline: 10px 14px; box-shadow: inset 0 0 0 1px var(--line); font-size: 0.9375rem; font-weight: 600; }
+/* A language to learn: its name, and a greeting in it. */
+.course-row { min-height: 64px; font-size: var(--t-md); font-weight: 700; }
+.deck-tick { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); color: #fff; }
+.deck-tick svg.ico { width: 15px; height: 15px; stroke-width: 3; }
+.deck-row[aria-pressed="true"] { background: linear-gradient(98deg, #e2efff, #ffffff 62%); box-shadow: inset 0 0 0 1.5px #5b6cf0; }
+.deck-row[aria-pressed="true"] .deck-tick { background: linear-gradient(150deg, #4aa0ff, #2f4de8); box-shadow: none; }
+
+/* A fold inside a card. */
+.fold { border-radius: var(--r-md); background: #fbfaff; box-shadow: inset 0 0 0 1px #e6e0f8; }
+.fold > summary { min-height: 46px; margin: 0; padding: 6px 14px 6px 6px; font-size: 0.9375rem; border-radius: var(--r-md); background: linear-gradient(98deg, #ece8fb, #e6ebff); }
+.fold[open] > summary { margin: 0; border-radius: var(--r-md) var(--r-md) 0 0; }
+.fold > summary b { display: block; line-height: 1.25; }
+.fold > summary .muted { display: block; }
+.fold-mark { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: #fff; box-shadow: var(--soft); color: #3d34c4; }
+.fold-mark svg.ico { width: 18px; height: 18px; stroke-width: 2; }
+.fold-body { padding: 14px; }
+
+@media (min-width: 900px) {
+  body #view:is([data-route="sozlama"], [data-route="akkaunt"]) > :not(.sky), #view:is([data-route="sozlama"], [data-route="akkaunt"]) .page-sky > * { width: 100%; max-width: 640px; margin-inline: auto; }
+}
+/* The place of the own-results row takes no room by itself. */
+.own-place { display: contents; }
